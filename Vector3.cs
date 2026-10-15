@@ -56,4 +56,37 @@ public struct Vector3
     {
         this = this / Length();
     }
+
+    public bool NearZero()
+    {
+        if (MathF.Abs(X) < 1e-8f && MathF.Abs(Y) < 1e-8f && MathF.Abs(Z) < 1e-8f)
+            return true;
+        return false;
+    }
+
+    public static Vector3 RandomInUnitSphere()
+    {
+        while (true)
+        {
+            float x = (float)(Random.Shared.NextDouble() * 2 - 1);
+            float y = (float)(Random.Shared.NextDouble() * 2 - 1);
+            float z = (float)(Random.Shared.NextDouble() * 2 - 1);
+            Vector3 v = new Vector3(x, y, z);
+            if (v.LengthSquared() < 1f)
+                return v;
+        }
+    }
+
+    public static Vector3 RandomUnitVector()
+    {
+        while (true)
+        {
+            Vector3 v = RandomInUnitSphere();
+            if (!v.NearZero())
+            {
+                v.Normalize();
+                return v;
+            }
+        }
+    }
 }

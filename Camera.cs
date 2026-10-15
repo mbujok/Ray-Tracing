@@ -116,4 +116,38 @@ public class Camera
     }
 
     public int MaxDepth { get; set; } = 50;
+    public int SamplesPerPixel { get; set; } = 100;
+    
+    /*public Image Render(IHittable world)
+    {
+        Image image = new Image(ImageWidth, _imageHeight);
+
+        for (int i = 0; i < ImageWidth; i++)
+        {
+            for (int j = 0; j < _imageHeight; j++)
+            {
+                Vector3 colorSum = new Vector3(0, 0, 0);
+
+                for (int s = 0; s < SamplesPerPixel; s++)
+                {
+                    float offsetX = (float)(Random.Shared.NextDouble() - 0.5);
+                    float offsetY = (float)(Random.Shared.NextDouble() - 0.5);
+
+                    Vector3 pixelCenter = _viewportCorner
+                                          + _pixelDu * (i + offsetX)
+                                          + _pixelDv * (j + offsetY);
+
+                    Vector3 rayDirection = pixelCenter - Position;
+                    Ray ray = new Ray(Position, rayDirection);
+
+                    colorSum += RayColor(ray, MaxDepth, world);
+                }
+
+                image[i, j] = colorSum / SamplesPerPixel;
+            }
+        }
+
+        return image;
+    }*/
+
 }
