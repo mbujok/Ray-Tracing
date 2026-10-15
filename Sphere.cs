@@ -6,6 +6,8 @@ public class Sphere : IHittable
 {
     public Vector3 Center { get; set; }
     public float Radius { get; set; }
+    
+    public Material Mat { get; set; }
 
     public Sphere(Vector3 center, float radius)
     {
@@ -37,7 +39,15 @@ public class Sphere : IHittable
         hitInfo.Position = ray.At(root);
         Vector3 outwardNormal = (hitInfo.Position - Center) / Radius;
         hitInfo.SetFaceNormal(ray, outwardNormal);
+        hitInfo.Mat = Mat;
         return true;
+    }
+    
+    public Sphere(Vector3 center, float radius, Material mat)
+    {
+        Center = center;
+        Radius = radius;
+        Mat = mat;
     }
     
 }

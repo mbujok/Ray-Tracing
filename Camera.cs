@@ -88,6 +88,17 @@ public class Camera
         _viewportCorner += (_pixelDu + _pixelDv) * 0.5f;
     }
 
+    private Vector3 RayColor(Ray ray, int depth, IHittable world)
+    {
+        if(depth <= 0) 
+            return new Vector3(0, 0, 0);
+        if (!world.Hit(ray, 0.001f, float.PositiveInfinity, out HitInfo hitInfo))
+            return new Vector3(0, 0, 0);
+        Vector3 emitted = hitInfo.Mat.Emit();
+        if(hitInfo.Mat.Scatter( in ray, ref hitInfo, out Vector3 attenuation, out Ray scattered))
+            return emitted + attenuation * RayColor(scattered, depth - 1, world);
+        return emitted;
+    }
     public Image Render(IHittable world)
     {
         Image image = new Image(ImageWidth, _imageHeight);
@@ -98,13 +109,11 @@ public class Camera
                 Vector3 pixelCenter = _viewportCorner + (_pixelDu * i) + (_pixelDv * j);
                 Vector3 rayDirection = pixelCenter - Position;
                 Ray ray = new Ray(Position, rayDirection);
-                if(world.Hit(ray,0.001f, float.PositiveInfinity, out HitInfo hitInfo))
-                {
-                    image[i, j] = new Vector3(1f, 0f, 0f);
-                }
-                image[i, j] = new Vector3(0f, 0f, 0f);
+                image[i, j] = RayColor(ray, MaxDepth, world);
             }
         }
         return image;
     }
+
+    public int MaxDepth { get; set; } = 50;
 }

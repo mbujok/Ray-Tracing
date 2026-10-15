@@ -20,6 +20,10 @@
  Camera camera = new Camera();
  camera.Position=new Vector3(0, 0, 1);
  camera.Target = new Vector3(0, 0, -1);
- IHittable world = scene;
+ Scene world = new Scene();
  camera.Render(world);
  Console.Write(image);
+ world.Add(new Sphere(new Vector3(0, 0, 0), 1000.0f, new EmissiveMaterial(new Vector3(0.5f, 0.7f, 1.0f))));
+ world.Add(new Sphere(new Vector3(0, 0, -1), 0.5f, new EmissiveMaterial(new Vector3(1, 0, 0)))); 
+ world.Add(new Plane(new Vector3(0, -0.5f, 0), new Vector3(0, 1, 0), new EmissiveMaterial(new Vector3(1, 1, 1))));
+ 
