@@ -12,3 +12,14 @@
      }
  }
  Console.WriteLine(image);
+ Scene scene = new Scene();
+ Sphere sphere = new Sphere(new Vector3(0f, 0f, -1f),0.5f);
+ Plane plane = new Plane(new Vector3(0f, -0.5f, 0f),new Vector3(0, 1, 0));
+ scene.Add(sphere);
+ scene.Add(plane);
+ Camera camera = new Camera();
+ camera.Position=new Vector3(0, 0, 1);
+ camera.Target = new Vector3(0, 0, -1);
+ IHittable world = scene;
+ camera.Render(world);
+ Console.Write(image);

@@ -87,4 +87,24 @@ public class Camera
         _viewportCorner = Position - (w * distanceToViewport) - viewportU / 2.0f - viewportV / 2.0f;
         _viewportCorner += (_pixelDu + _pixelDv) * 0.5f;
     }
+
+    public Image Render(IHittable world)
+    {
+        Image image = new Image(ImageWidth, _imageHeight);
+        for (int i = 0; i < ImageWidth; i++)
+        {
+            for (int j = 0; j < _imageHeight; j++)
+            {
+                Vector3 pixelCenter = _viewportCorner + (_pixelDu * i) + (_pixelDv * j);
+                Vector3 rayDirection = pixelCenter - Position;
+                Ray ray = new Ray(Position, rayDirection);
+                if(world.Hit(ray,0.001f, float.PositiveInfinity, out HitInfo hitInfo))
+                {
+                    image[i, j] = new Vector3(1f, 0f, 0f);
+                }
+                image[i, j] = new Vector3(0f, 0f, 0f);
+            }
+        }
+        return image;
+    }
 }

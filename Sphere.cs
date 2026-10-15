@@ -1,0 +1,43 @@
+using System.ComponentModel.Design.Serialization;
+
+namespace RayTracing1;
+
+public class Sphere : IHittable
+{
+    public Vector3 Center { get; set; }
+    public float Radius { get; set; }
+
+    public Sphere(Vector3 center, float radius)
+    {
+        Center = center;
+        Radius = radius;
+    }
+    public bool Hit(Ray ray, float tMin, float tMax, out HitInfo hitInfo)
+    {
+        Vector3 oc = ray.Origin - Center;
+        float a = ray.Direction.LengthSquared();
+        float halfB = Vector3.Dot(oc, ray.Direction);
+        float c = oc.LengthSquared() - Radius * Radius;
+        float discriminant = halfB * halfB - a * c;
+        hitInfo = new HitInfo();
+        if (discriminant < 0)
+        {
+            return false;
+        }
+        float root = (-halfB - MathF.Sqrt(discriminant)) / a;
+        if (root < tMin || root > tMax)
+        {
+            root = (-halfB + MathF.Sqrt(discriminant)) / a;
+            if (root < tMin || root > tMax)
+            {
+                return false;
+            }
+        }
+        hitInfo.T = root;
+        hitInfo.Position = ray.At(root);
+        Vector3 outwardNormal = (hitInfo.Position - Center) / Radius;
+        hitInfo.SetFaceNormal(ray, outwardNormal);
+        return true;
+    }
+    
+}
